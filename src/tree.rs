@@ -28,11 +28,11 @@ fn format_node(node: &serde_json::Value, depth: usize, lines: &mut Vec<String>) 
         }
     }
 
-    if let Some(text) = node["text"].as_str() {
-        if !text.is_empty() {
-            let truncated = truncate(text, 60);
-            line.push_str(&format!(" \"{truncated}\""));
-        }
+    if let Some(text) = node["text"].as_str()
+        && !text.is_empty()
+    {
+        let truncated = truncate(text, 60);
+        line.push_str(&format!(" \"{truncated}\""));
     }
 
     let x = node["x"].as_i64().unwrap_or(0);
